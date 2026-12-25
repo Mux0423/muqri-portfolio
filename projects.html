@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | MUQRI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand"><span class="brand-dot"></span> MUQRI.DEV</a>
+    <button class="menu-toggle">MENU</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="academic.html">Academic</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="multimedia.html">Multimedia</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner Kertas Graf + Bounding Box + Tepi Koyak -->
+  <section class="page-banner about-hero-v2 graph-paper">
+    <span class="crosshair ch-tl">+</span>
+    <span class="crosshair ch-tr">+</span>
+    <span class="crosshair ch-bl">+</span>
+    <span class="crosshair ch-br">+</span>
+
+    <div class="hud-kicker">04 // FEATURED ARCHIVE</div>
+
+    <div class="about-title-row">
+      <div class="bbox bbox-hud">
+        <span class="bbox-handle bh-tl"></span>
+        <span class="bbox-handle bh-tr"></span>
+        <span class="bbox-handle bh-bl"></span>
+        <span class="bbox-handle bh-br"></span>
+        <h1>SELECTED WORKS</h1>
+      </div>
+      <span class="handwritten about-sig">&mdash; Built &amp; Shipped<br>Projects</span>
+    </div>
+
+    <p class="about-quote">Augmented Reality experiences, web applications, and database systems. Click any project to inspect details.</p>
+    <div class="banner-symbols" aria-hidden="true">✸ ✦ ♣</div>
+  </section>
+
+  <!-- Main Dark Bento HUD Section -->
+  <main class="dark-section about-dark-v2">
+
+    <!-- Filter Bar dengan Kiraan -->
+    <div class="proj-top-bar">
+      <div class="filter-bar" style="margin-bottom: 0;">
+        <button class="proj-filter-btn active" data-filter="all">ALL <span>03</span></button>
+        <button class="proj-filter-btn" data-filter="ar">AUGMENTED REALITY <span>01</span></button>
+        <button class="proj-filter-btn" data-filter="web">WEB &amp; DATABASE <span>01</span></button>
+        <button class="proj-filter-btn" data-filter="software">SOFTWARE <span>01</span></button>
+      </div>
+      <div class="proj-hint">CLICK CARD TO INSPECT ↗</div>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="proj-bento-grid">
+
+      <!-- PROJECT 01: FEATURED WIDE CARD -->
+      <article class="proj-card proj-featured"
+        data-category="ar"
+        data-num="01 // AUGMENTED REALITY"
+        data-title="TRANQUILSCAPE_AR"
+        data-img="assets/tranquilscape.jpeg"
+        data-summary="An Augmented Reality application built with Unity and AR Foundation. Designed as a virtual green sanctuary to help students unwind and reduce stress through interactive 3D nature elements placed directly in their real-world space."
+        data-features="Real-time surface plane detection|Interactive 3D plant & environment placement|Calming UI/UX tailored for student wellness"
+        data-stack="Unity,AR Foundation,C#,3D Environment">
+
+        <div class="proj-media">
+          <img src="assets/tranquilscape.jpeg" alt="TranquilScape AR">
+          <div class="proj-overlay-badge">★ FEATURED CASE STUDY</div>
+          <span class="proj-big-num">01</span>
+        </div>
+
+        <div class="proj-body">
+          <div class="proj-meta-top">
+            <span class="v-badge badge-live">UNITY AR</span>
+            <span class="v-code">PRJ // 01</span>
+          </div>
+          <h2>TRANQUILSCAPE_AR</h2>
+          <p>
+            Virtual green sanctuary built using Unity &amp; AR Foundation to deliver a calming, interactive space directly through mobile Augmented Reality.
+          </p>
+          <div class="v-tags">
+            <span>Unity</span>
+            <span>AR Foundation</span>
+            <span>3D Environment</span>
+          </div>
+          <div class="proj-card-footer">
+            <span class="inspect-link">INSPECT CASE STUDY &rarr;</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 02 -->
+      <article class="proj-card"
+        data-category="web"
+        data-num="02 // WEB & DATABASE"
+        data-title="ONLINE FOOD DELIVERY_SYS"
+        data-img="assets/delivery.jpeg"
+        data-summary="A full-stack web-based food ordering and delivery management system developed with HTML, CSS, JavaScript, JSP, and MySQL. Streamlines customer menu browsing, cart checkout, and real-time order record management."
+        data-features="Dynamic menu browsing & ordering flow|JSP server-side processing with MySQL database|Admin order management & status tracking"
+        data-stack="HTML / CSS / JS,JSP,MySQL,Web System">
+
+        <div class="proj-media">
+          <img src="assets/delivery.jpeg" alt="Online Food Delivery System">
+          <span class="proj-big-num">02</span>
+        </div>
+
+        <div class="proj-body">
+          <div class="proj-meta-top">
+            <span class="v-badge">WEB &amp; JSP</span>
+            <span class="v-code">PRJ // 02</span>
+          </div>
+          <h2>ONLINE FOOD DELIVERY_SYS</h2>
+          <p>
+            Full-stack food ordering and delivery platform powered by JSP and MySQL for smooth menu browsing and order tracking.
+          </p>
+          <div class="v-tags">
+            <span>HTML / CSS / JS</span>
+            <span>JSP</span>
+            <span>MySQL</span>
+          </div>
+          <div class="proj-card-footer">
+            <span class="inspect-link">INSPECT CASE STUDY &rarr;</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 03 -->
+      <article class="proj-card"
+        data-category="software"
+        data-num="03 // SOFTWARE SYSTEM"
+        data-title="ECO FLAVORY_SYSTEM"
+        data-img="assets/flavory.jpeg"
+        data-summary="A zero-waste Malaysian recipe and composting management console application built in C++ integrated with MySQL. Engineered with strong data integrity, clean CLI navigation, and user-friendly input validation."
+        data-features="Masked password authentication & CRUD workflows|Atomic recipe creation & compost tracking|Strict input validation with delete confirmations"
+        data-stack="C++,MySQL,Laragon,CLI UX">
+
+        <div class="proj-media">
+          <img src="assets/flavory.jpeg" alt="Eco Flavory System">
+          <span class="proj-big-num">03</span>
+        </div>
+
+        <div class="proj-body">
+          <div class="proj-meta-top">
+            <span class="v-badge">C++ &amp; MYSQL</span>
+            <span class="v-code">PRJ // 03</span>
+          </div>
+          <h2>ECO FLAVORY_SYSTEM</h2>
+          <p>
+            Zero-waste Malaysian recipe and composting system built with C++ and MySQL, featuring masked login and strict input validation.
+          </p>
+          <div class="v-tags">
+            <span>C++</span>
+            <span>MySQL</span>
+            <span>Database</span>
+          </div>
+          <div class="proj-card-footer">
+            <span class="inspect-link">INSPECT CASE STUDY &rarr;</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- INTERACTIVE CASE STUDY MODAL -->
+  <div id="proj-modal" class="proj-modal" aria-hidden="true">
+    <div class="proj-modal-box">
+      <button id="pm-close" class="lightbox-close" aria-label="Close">&times;</button>
+      <div class="pm-grid">
+        <div class="pm-img-wrap">
+          <img id="pm-img" src="" alt="Project Preview">
+        </div>
+        <div class="pm-info">
+          <div id="pm-num" class="hud-kicker" style="margin-bottom: 8px;"></div>
+          <h2 id="pm-title"></h2>
+          <p id="pm-summary"></p>
+
+          <div class="pm-subhead">KEY HIGHLIGHTS</div>
+          <ul id="pm-features" class="pm-list"></ul>
+
+          <div class="pm-subhead">TECH STACK</div>
+          <div id="pm-stack" class="v-tags"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Hire Bar -->
+  <div class="hire-pill">
+    <span class="status-dot"></span>
+    <span><strong>MUQRI</strong> is available for internship &amp; projects</span>
+    <a href="contact.html" class="hire-btn hire-btn-red">HIRE ME</a>
+  </div>
+
+  <footer>
+    <span>&copy; 2026 Muhammad Muqri bin Norizam</span>
+    <span><a href="multimedia.html" style="color: var(--accent);">Next: Multimedia Gallery &rarr;</a></span>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Filter & Case Study Modal khas untuk Projects Page
+    document.addEventListener("DOMContentLoaded", () => {
+      const fBtns = document.querySelectorAll(".proj-filter-btn");
+      const cards = document.querySelectorAll(".proj-card");
+
+      fBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.filter;
+          fBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          cards.forEach((card) => {
+            if (cat === "all" || card.dataset.category === cat) {
+              card.classList.remove("hidden-item");
+            } else {
+              card.classList.add("hidden-item");
+            }
+          });
+        });
+      });
+
+      const modal = document.getElementById("proj-modal");
+      const pmClose = document.getElementById("pm-close");
+      const pmImg = document.getElementById("pm-img");
+      const pmNum = document.getElementById("pm-num");
+      const pmTitle = document.getElementById("pm-title");
+      const pmSummary = document.getElementById("pm-summary");
+      const pmFeatures = document.getElementById("pm-features");
+      const pmStack = document.getElementById("pm-stack");
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          pmImg.src = card.dataset.img;
+          pmNum.textContent = card.dataset.num;
+          pmTitle.textContent = card.dataset.title;
+          pmSummary.textContent = card.dataset.summary;
+
+          pmFeatures.innerHTML = card.dataset.features
+            .split("|")
+            .map((f) => `<li>${f}</li>`)
+            .join("");
+
+          pmStack.innerHTML = card.dataset.stack
+            .split(",")
+            .map((t) => `<span>${t}</span>`)
+            .join("");
+
+          modal.classList.add("open");
+        });
+      });
+
+      pmClose.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>
