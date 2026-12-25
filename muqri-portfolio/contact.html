@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | MUQRI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand"><span class="brand-dot"></span> MUQRI.DEV</a>
+    <button class="menu-toggle">MENU</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="academic.html">Academic</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="multimedia.html">Multimedia</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner Kertas Graf + Bounding Box + Tepi Koyak -->
+  <section class="page-banner about-hero-v2 graph-paper">
+    <span class="crosshair ch-tl">+</span>
+    <span class="crosshair ch-tr">+</span>
+    <span class="crosshair ch-bl">+</span>
+    <span class="crosshair ch-br">+</span>
+
+    <div class="hud-kicker">06 // DIRECT CHANNEL</div>
+
+    <div class="about-title-row">
+      <div class="bbox bbox-hud">
+        <span class="bbox-handle bh-tl"></span>
+        <span class="bbox-handle bh-tr"></span>
+        <span class="bbox-handle bh-bl"></span>
+        <span class="bbox-handle bh-br"></span>
+        <h1>GET IN TOUCH</h1>
+      </div>
+      <span class="handwritten about-sig">&mdash; Let's Build<br>Something Great</span>
+    </div>
+
+    <p class="about-quote">Open for internship opportunities, freelance multimedia projects, and creative tech collaborations.</p>
+    <div class="banner-symbols" aria-hidden="true">✸ ✦ ♣</div>
+  </section>
+
+  <!-- Main Dark HUD Section -->
+  <main class="dark-section about-dark-v2">
+    <div class="two-col contact-grid-v2">
+
+      <!-- Left Column: Status + 4 Contact HUD Cards -->
+      <div>
+        <div class="status-banner-card">
+          <div class="status-top">
+            <span class="status-dot"></span>
+            <span class="v-code" style="color: #22c55e;">STATUS // AVAILABLE NOW</span>
+          </div>
+          <h3>Ready for Internship &amp; Creative Projects</h3>
+          <p>Based in Melaka, Malaysia &bull; Usually responds within 24 hours.</p>
+        </div>
+
+        <div class="section-tag" style="margin-top: 32px;">Direct Channels</div>
+
+        <div class="contact-cards-grid">
+          <!-- Email -->
+          <div class="contact-hud-card contact-wide">
+            <span class="hud-code">01 / EMAIL</span>
+            <div class="c-label">PRIMARY EMAIL</div>
+            <div class="c-row">
+              <strong>muhammadmuqri05@gmail.com</strong>
+              <button id="copy-email-btn" class="lang-btn" type="button">COPY</button>
+            </div>
+          </div>
+
+          <!-- Phone / WhatsApp -->
+          <a href="https://wa.me/601172486400" target="_blank" class="contact-hud-card">
+            <span class="hud-code">02 / WHATSAPP</span>
+            <div class="c-label">PHONE &amp; WA</div>
+            <strong>011-72486400</strong>
+            <small class="c-action">Chat on WhatsApp &rarr;</small>
+          </a>
+
+          <!-- LinkedIn -->
+          <div class="contact-hud-card">
+            <span class="hud-code">03 / NETWORK</span>
+            <div class="c-label">LINKEDIN</div>
+            <strong>Muhammad Muqri</strong>
+            <small class="c-action">Professional Profile</small>
+          </div>
+
+          <!-- Location -->
+          <div class="contact-hud-card contact-wide">
+            <span class="hud-code">04 / BASE</span>
+            <div class="c-label">LOCATION</div>
+            <strong>Melaka, Malaysia (UTeM)</strong>
+            <small class="c-action">Available for on-site &amp; remote collaborations</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive HUD Message Form -->
+      <div>
+        <div class="form-hud-panel">
+          <div class="v-card-head" style="margin-bottom: 16px;">
+            <div class="section-tag" style="margin-bottom: 0;">Send A Message</div>
+            <span class="v-code">MSG // 01</span>
+          </div>
+
+          <p class="form-sub">Select a quick topic or write your own message below:</p>
+
+          <!-- Quick Topic Pills (Auto-fill Subject) -->
+          <div class="topic-pills">
+            <button type="button" class="topic-pill" data-topic="Internship Opportunity">Internship</button>
+            <button type="button" class="topic-pill" data-topic="Freelance Graphic / Video Project">Freelance Media</button>
+            <button type="button" class="topic-pill" data-topic="Web / AR Development Inquiry">Web &amp; AR</button>
+            <button type="button" class="topic-pill" data-topic="General Collaboration">Collaboration</button>
+          </div>
+
+          <form id="contact-form" class="contact-form">
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="c-name">YOUR NAME</label>
+                <input id="c-name" type="text" placeholder="e.g. Ahmad Daniel" required />
+              </div>
+              <div>
+                <label class="field-label" for="c-email">YOUR EMAIL</label>
+                <input id="c-email" type="email" placeholder="e.g. name@email.com" required />
+              </div>
+            </div>
+
+            <label class="field-label" for="c-subject">SUBJECT</label>
+            <input id="c-subject" type="text" placeholder="e.g. Internship / Project Inquiry" required />
+
+            <label class="field-label" for="c-msg">MESSAGE</label>
+            <textarea id="c-msg" rows="5" placeholder="Tell me about your project, timeline, or opportunity..." required></textarea>
+
+            <button type="submit" class="btn-accent" style="width: 100%; border-radius: 10px;">
+              SEND MESSAGE &rarr;
+            </button>
+            <p id="form-status" style="margin-top: 14px; font-size: 0.9rem;"></p>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Muhammad Muqri bin Norizam</span>
+    <span><a href="index.html" style="color: var(--accent);">&larr; Back to Home</a></span>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Quick Topic Pill Auto-Fill
+    document.addEventListener("DOMContentLoaded", () => {
+      const pills = document.querySelectorAll(".topic-pill");
+      const subjectInput = document.getElementById("c-subject");
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          pills.forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          if (subjectInput) {
+            subjectInput.value = pill.dataset.topic;
+            subjectInput.focus();
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
