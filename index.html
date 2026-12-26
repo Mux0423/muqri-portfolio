@@ -70,11 +70,11 @@
 
     <!-- Interactive 3D Fanned Card Deck (Dengan Gambar Background) -->
     <div class="card-deck" id="card-deck">
-      <a href="projects.html" class="deck-card deck-has-img" style="background-image: url('assets/logo\ 1.jpeg');" data-tag="01 // UNITY AR" data-desc="TranquilScape AR — Virtual green sanctuary built with Unity & AR Foundation for student relaxation.">
+      <a href="projects.html" class="deck-card deck-has-img" style="background-image: url('assets/logo 1.jpeg');" data-tag="01 // UNITY AR" data-desc="TranquilScape AR — Virtual green sanctuary built with Unity & AR Foundation for student relaxation.">
         <small>01 // UNITY AR</small>
         <h3>TRANQUILSCAPE AR</h3>
       </a>
-      <a href="projects.html" class="deck-card deck-has-img" style="background-image: url('assets/logo\ 2.jpeg');" data-tag="02 // WEB & JSP" data-desc="Online Food Delivery System — Full-stack ordering & tracking web app powered by JSP & MySQL.">
+      <a href="projects.html" class="deck-card deck-has-img" style="background-image: url('assets/logo 2.jpeg');" data-tag="02 // WEB & JSP" data-desc="Online Food Delivery System — Full-stack ordering & tracking web app powered by JSP & MySQL.">
         <small>02 // WEB &amp; JSP</small>
         <h3>ONLINE FOOD DELIVERY</h3>
       </a>
@@ -138,7 +138,7 @@
 
     <div class="polaroid-grid">
       <div class="polaroid-card"
-           data-img="assets/photo1.jpg"
+           data-img="assets/polaroid-photo1.jpeg"
            data-title="Creative Studio & Team"
            data-cap="Turning ideas into meaningful digital experiences.">
         <div class="polaroid-photo">
@@ -149,7 +149,7 @@
       </div>
 
       <div class="polaroid-card"
-           data-img="assets/polaroid-photo2.jpg"
+           data-img="assets/polaroid-photo2.jpeg"
            data-title="Always Building — UTeM 2026"
            data-cap="Always learning, always building — UTeM 2026.">
         <div class="polaroid-photo">
@@ -160,7 +160,7 @@
       </div>
 
       <div class="polaroid-card"
-           data-img="assets/polaroid-photo3.jpg"
+           data-img="assets/polaroid-photo3.png"
            data-title="Visual Storytelling"
            data-cap="Where IT logic meets visual storytelling.">
         <div class="polaroid-photo">
@@ -241,31 +241,157 @@
       }
       typeLoop();
 
-      // 3. Interactive Card Deck Spotlight & Prev/Next
+      // 3. Interactive 3D Card Deck (Hover Desktop + Tactile Swipe Physics Mobile)
+      const cardDeck = document.getElementById("card-deck");
       const deckCards = Array.from(document.querySelectorAll(".deck-card"));
       const spotTag = document.getElementById("spot-tag");
       const spotDesc = document.getElementById("spot-desc");
       let activeIndex = 2;
+      let wasDragged = false;
 
-      function highlightCard(idx) {
-        activeIndex = (idx + deckCards.length) % deckCards.length;
-        deckCards.forEach((c, i) => c.classList.toggle("active-focus", i === activeIndex));
+      function updateDeckLayout() {
+        const isMobile = window.innerWidth <= 768;
+        const total = deckCards.length;
+
+        deckCards.forEach((card, i) => {
+          card.classList.toggle("active-focus", i === activeIndex);
+
+          if (!isMobile) {
+            card.style.removeProperty("--tx");
+            card.style.removeProperty("--ty");
+            card.style.removeProperty("--rot");
+            card.style.removeProperty("--sc");
+            card.style.zIndex = "";
+            card.style.opacity = "";
+            return;
+          }
+
+          let offset = i - activeIndex;
+          if (offset > Math.floor(total / 2)) offset -= total;
+          if (offset < -Math.floor(total / 2)) offset += total;
+
+          if (offset === 0) {
+            card.style.setProperty("--tx", "0px");
+            card.style.setProperty("--ty", "0px");
+            card.style.setProperty("--rot", "0deg");
+            card.style.setProperty("--sc", "1");
+            card.style.zIndex = "10";
+            card.style.opacity = "1";
+          } else if (offset === -1) {
+            card.style.setProperty("--tx", "-62px");
+            card.style.setProperty("--ty", "14px");
+            card.style.setProperty("--rot", "-9deg");
+            card.style.setProperty("--sc", "0.86");
+            card.style.zIndex = "6";
+            card.style.opacity = "0.92";
+          } else if (offset === 1) {
+            card.style.setProperty("--tx", "62px");
+            card.style.setProperty("--ty", "14px");
+            card.style.setProperty("--rot", "9deg");
+            card.style.setProperty("--sc", "0.86");
+            card.style.zIndex = "6";
+            card.style.opacity = "0.92";
+          } else if (offset < -1) {
+            card.style.setProperty("--tx", "-105px");
+            card.style.setProperty("--ty", "26px");
+            card.style.setProperty("--rot", "-16deg");
+            card.style.setProperty("--sc", "0.74");
+            card.style.zIndex = "3";
+            card.style.opacity = "0.45";
+          } else {
+            card.style.setProperty("--tx", "105px");
+            card.style.setProperty("--ty", "26px");
+            card.style.setProperty("--rot", "16deg");
+            card.style.setProperty("--sc", "0.74");
+            card.style.zIndex = "3";
+            card.style.opacity = "0.45";
+          }
+        });
+
         const active = deckCards[activeIndex];
         if (active && spotTag && spotDesc) {
           spotTag.textContent = active.dataset.tag;
           spotDesc.textContent = active.dataset.desc;
-          if (window.innerWidth <= 768) {
-            active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-          }
         }
       }
 
+      function highlightCard(idx) {
+        activeIndex = (idx + deckCards.length) % deckCards.length;
+        updateDeckLayout();
+      }
+
+      updateDeckLayout();
+      window.addEventListener("resize", updateDeckLayout);
+
       deckCards.forEach((card, i) => {
-        card.addEventListener("mouseenter", () => highlightCard(i));
+        card.addEventListener("mouseenter", () => {
+          if (window.innerWidth > 768) highlightCard(i);
+        });
+
+        card.addEventListener("click", (e) => {
+          if (window.innerWidth <= 768) {
+            if (wasDragged) {
+              e.preventDefault();
+              return;
+            }
+            if (i !== activeIndex) {
+              e.preventDefault();
+              highlightCard(i);
+            }
+          }
+        });
       });
 
       document.getElementById("deck-prev")?.addEventListener("click", () => highlightCard(activeIndex - 1));
       document.getElementById("deck-next")?.addEventListener("click", () => highlightCard(activeIndex + 1));
+
+      // Real-time Touch Drag & Flick Physics untuk Telefon
+      let startX = 0, startY = 0, currentX = 0, isDragging = false;
+
+      if (cardDeck) {
+        cardDeck.addEventListener("touchstart", (e) => {
+          if (window.innerWidth > 768) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          currentX = 0;
+          isDragging = true;
+          wasDragged = false;
+          deckCards[activeIndex]?.classList.add("is-dragging");
+        }, { passive: true });
+
+        cardDeck.addEventListener("touchmove", (e) => {
+          if (!isDragging || window.innerWidth > 768) return;
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) {
+            e.preventDefault();
+            wasDragged = true;
+            currentX = dx;
+            const active = deckCards[activeIndex];
+            if (active) {
+              active.style.setProperty("--tx", `${dx}px`);
+              active.style.setProperty("--ty", `${Math.abs(dx) * 0.08}px`);
+              active.style.setProperty("--rot", `${dx * 0.08}deg`);
+              active.style.setProperty("--sc", "1.03");
+            }
+          }
+        }, { passive: false });
+
+        cardDeck.addEventListener("touchend", () => {
+          if (!isDragging || window.innerWidth > 768) return;
+          isDragging = false;
+          deckCards[activeIndex]?.classList.remove("is-dragging");
+
+          if (currentX < -45) {
+            highlightCard(activeIndex + 1);
+          } else if (currentX > 45) {
+            highlightCard(activeIndex - 1);
+          } else {
+            updateDeckLayout();
+          }
+        });
+      }
 
       // 4. Polaroid Click-to-Zoom Lightbox
       const hlb = document.getElementById("home-lightbox");
