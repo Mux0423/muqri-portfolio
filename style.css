@@ -2272,3 +2272,392 @@ body.light-mode .lightbox-close {
   line-height: 1.2;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
+/* =========================================================
+   MOBILE OVERHAUL (KHAS SKRIN TELEFON <= 768px)
+   Paparan laptop kekal 100% sama, telefon jadi super kemas
+   ========================================================= */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  /* 1. Elak skrin telefon lari kiri-kanan */
+  section, header, main, footer {
+    overflow-x: clip;
+  }
+
+  body {
+    padding-bottom: 76px;
+  }
+
+  /* 2. Navbar & Menu Telefon lebih kemas */
+  .navbar {
+    padding: 12px 18px;
+  }
+
+  .nav-brand {
+    font-size: 0.92rem;
+  }
+
+  .menu-toggle {
+    padding: 7px 14px;
+    font-size: 0.7rem;
+    border-radius: 8px;
+  }
+
+  .nav-links.open {
+    padding: 22px 20px;
+    gap: 14px;
+    background: rgba(10, 10, 14, 0.98);
+    backdrop-filter: blur(16px);
+  }
+
+  body.light-mode .nav-links.open {
+    background: rgba(255, 255, 255, 0.98);
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    padding: 6px 0;
+  }
+
+  /* 3. Buang hiasan yang buat telefon nampak semak */
+  .crosshair,
+  .hero-red-bar,
+  .zine-symbols,
+  .circle-badge,
+  .banner-symbols {
+    display: none !important;
+  }
+
+  /* 4. Hero Home — Kemas, tajam & muat skrin */
+  .hero-light {
+    padding: 20px 16px 42px;
+    gap: 10px;
+  }
+
+  .hero-top-meta {
+    font-size: 0.62rem;
+    margin-bottom: 8px;
+  }
+
+  .live-hud-strip {
+    font-size: 0.56rem;
+    padding: 6px 12px;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  .bbox {
+    padding: 6px 14px;
+    max-width: 100%;
+  }
+
+  .hero-title-solid,
+  .hero-title-outline {
+    font-size: clamp(2.1rem, 11.5vw, 3.2rem) !important;
+    line-height: 1.02;
+    word-break: break-word;
+  }
+
+  .hero-title-outline {
+    margin-top: -6px;
+  }
+
+  .signature-note {
+    margin: 6px 0 4px;
+  }
+
+  .handwritten {
+    font-size: 1.25rem !important;
+  }
+
+  /* 5. Kad Kipas jadi Carousel Moden (Warna penuh, tak bertindih) */
+  .card-deck {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 16px 12px 18px !important;
+    margin: 6px -16px 0 !important;
+    width: calc(100% + 32px) !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .deck-card,
+  .deck-card.deck-has-img {
+    flex: 0 0 74% !important;
+    max-width: 240px !important;
+    min-width: 210px !important;
+    height: 250px !important;
+    margin: 0 !important;
+    transform: none !important;
+    filter: grayscale(0%) brightness(0.95) !important;
+    border-radius: 16px !important;
+    scroll-snap-align: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .deck-card.active-focus,
+  .deck-card:hover {
+    transform: scale(1.03) !important;
+    border-color: var(--accent) !important;
+  }
+
+  .deck-controls {
+    margin: 10px auto 10px;
+    gap: 10px;
+  }
+
+  .deck-nav-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .deck-spotlight {
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+
+  .deck-spotlight p {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .hero-cta-row a {
+    width: 100%;
+    text-align: center;
+    padding: 13px 20px;
+  }
+
+  /* 6. Torn Banner & Polaroid Section */
+  .torn-banner {
+    padding: 16px 0;
+  }
+
+  .marquee-track span {
+    font-size: 0.95rem;
+  }
+
+  .stu-section {
+    padding: 46px 16px;
+  }
+
+  .stu-heading {
+    font-size: 1.45rem;
+  }
+
+  .polaroid-grid {
+    gap: 20px;
+  }
+
+  .polaroid-card {
+    max-width: 290px;
+    padding: 12px 12px 20px;
+  }
+
+  /* 7. Banner Atas Semua Sub-Page (About, Academic, Projects, Multimedia, Contact) */
+  .page-banner,
+  .about-hero-v2 {
+    padding: 36px 16px 46px !important;
+    clip-path: polygon(
+      0% 0%, 100% 0%, 100% 94%,
+      88% 98%, 74% 94%, 60% 98%, 46% 94%, 32% 98%, 18% 94%, 0% 97%
+    );
+  }
+
+  .about-title-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bbox-hud {
+    padding: 8px 16px;
+  }
+
+  .bbox-hud h1,
+  .page-banner h1 {
+    font-size: clamp(1.55rem, 8.5vw, 2.2rem) !important;
+    line-height: 1.1;
+  }
+
+  .about-quote {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    padding: 0 6px;
+  }
+
+  /* 8. Ruang Kandungan Gelap & Kad Semua Page */
+  .dark-section,
+  .about-dark-v2 {
+    padding: 46px 16px 60px !important;
+  }
+
+  .two-col,
+  .about-grid-v2,
+  .acad-grid-v2,
+  .contact-grid-v2 {
+    gap: 32px !important;
+  }
+
+  .who-card,
+  .v-node-card,
+  .exp-hud-card,
+  .form-hud-panel,
+  .status-banner-card {
+    padding: 18px !important;
+    border-radius: 14px;
+  }
+
+  /* Software Tools 2 lajur padat */
+  .tools-hud-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .tool-hud-card {
+    padding: 22px 10px 12px !important;
+    gap: 10px !important;
+  }
+
+  .tool-hud-icon {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .tool-hud-name {
+    font-size: 0.8rem !important;
+  }
+
+  /* Academic Stats 2x2 padat */
+  .stats-strip {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    margin-bottom: 32px !important;
+  }
+
+  .stat-hud-card {
+    padding: 14px !important;
+  }
+
+  .stat-value {
+    font-size: 1.35rem !important;
+  }
+
+  .v-timeline {
+    padding-left: 20px !important;
+  }
+
+  .v-dot {
+    left: -28px !important;
+    width: 12px !important;
+    height: 12px !important;
+  }
+
+  /* Filter Bar boleh swipe tepi tanpa berselerak */
+  .proj-top-bar {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 6px;
+    gap: 8px;
+  }
+
+  .proj-filter-btn {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    font-size: 0.62rem;
+  }
+
+  .proj-hint {
+    display: none;
+  }
+
+  /* Projects & Multimedia Cards */
+  .proj-media,
+  .proj-featured .proj-media {
+    min-height: 200px !important;
+    height: 210px;
+  }
+
+  .proj-body {
+    padding: 20px 18px !important;
+  }
+
+  .proj-body h2 {
+    font-size: 1.25rem !important;
+  }
+
+  .proj-big-num {
+    font-size: 3.6rem !important;
+  }
+
+  .mm-thumb {
+    height: 210px !important;
+  }
+
+  .video-showcase {
+    padding: 20px 16px !important;
+  }
+
+  .video-frame {
+    height: 220px !important;
+  }
+
+  /* Lightbox / Case Study Modal */
+  .proj-modal {
+    padding: 14px !important;
+  }
+
+  .proj-modal-box {
+    padding: 20px 16px !important;
+    border-radius: 14px;
+  }
+
+  .pm-info h2 {
+    font-size: 1.3rem !important;
+  }
+
+  /* 9. Hire Pill di bawah — jadikan kecil & tak tutup konten */
+  .hire-pill {
+    left: 12px !important;
+    right: 68px !important;
+    bottom: 14px !important;
+    padding: 6px 8px 6px 12px !important;
+    gap: 8px !important;
+    font-size: 0.68rem !important;
+  }
+
+  .hire-pill .hire-btn {
+    padding: 6px 12px !important;
+    font-size: 0.62rem !important;
+    white-space: nowrap;
+  }
+
+  .theme-dock {
+    bottom: 14px !important;
+    right: 12px !important;
+  }
+
+  .theme-fab {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
