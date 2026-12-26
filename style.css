@@ -2661,3 +2661,71 @@ html, body {
     height: 42px !important;
   }
 }
+/* Fix tajuk PORTFOLIO supaya kekal 1 baris kemas di telefon */
+@media (max-width: 768px) {
+  .bbox {
+    padding: 8px 12px !important;
+    display: inline-block;
+  }
+
+  .hero-title-solid,
+  .hero-title-outline {
+    font-size: clamp(1.4rem, 8.5vw, 2.3rem) !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  .hero-title-outline {
+    margin-top: -4px !important;
+  }
+}
+/* ---------- MOBILE 3D INTERACTIVE CARD STACK ---------- */
+@media (max-width: 768px) {
+  .card-deck {
+    position: relative !important;
+    display: block !important;
+    height: 315px !important;
+    width: 100% !important;
+    margin: 6px 0 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    touch-action: pan-y;
+  }
+
+  .deck-card,
+  .deck-card.deck-has-img,
+  .deck-card.active-focus,
+  .deck-card:hover {
+    position: absolute !important;
+    left: 50% !important;
+    top: 16px !important;
+    width: 215px !important;
+    min-width: 215px !important;
+    max-width: 215px !important;
+    height: 270px !important;
+    margin: 0 0 0 -107.5px !important;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) rotate(var(--rot, 0deg)) scale(var(--sc, 1)) !important;
+    transition: transform 0.45s cubic-bezier(0.22, 1.28, 0.36, 1),
+                opacity 0.35s ease,
+                filter 0.35s ease,
+                box-shadow 0.35s ease !important;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .deck-card.deck-has-img:not(.active-focus) {
+    filter: brightness(0.7) !important;
+  }
+
+  .deck-card.deck-has-img.active-focus {
+    filter: brightness(1) !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), 0 0 24px var(--accent-glow) !important;
+  }
+
+  .deck-card.is-dragging {
+    transition: none !important;
+  }
+}
